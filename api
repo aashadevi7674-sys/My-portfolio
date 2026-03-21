@@ -1,0 +1,19 @@
+const express = require('express');
+const cors = require('cors');
+const { exec } = require('child_process');
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.post('/fetch', (req, res) => {
+    const videoUrl = req.body.url;
+    // Universal downloading command (yt-dlp)
+    exec(`yt-dlp -g -f "best" ${videoUrl}`, (error, stdout) => {
+        if (error) return res.status(500).json({ success: false, message: "Error!" });
+        res.json({ success: true, download_url: stdout.trim() });
+    });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log('Downloader Engine Active!'));
