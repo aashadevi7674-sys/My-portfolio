@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: as-pro-api
-    runtime: node
-    plan: free
-    buildCommand: npm install
-    startCommand: node index.js
